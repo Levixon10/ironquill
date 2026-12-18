@@ -99,3 +99,23 @@ input:focus, select:focus { border-color: var(--blue); }
 .avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--card-2); display: grid; place-items: center;
   font-weight: 700; color: var(--blue); }
 .tick { color: var(--blue); font-weight: 700; width: 18px; }
+
+/* exercise editor */
+.ex-block .ex-name { font-weight: 600; color: var(--blue); }
+.mini { background: var(--card-2); border: 0; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; color: var(--muted); }
+.mini.danger { color: var(--red); }
+.set-row { display: grid; grid-template-columns: 30px 1fr 64px 64px 34px 24px; gap: 6px; align-items: center; margin-top: 6px;
+  padding: 2px 4px; border-radius: 8px; }
+.set-row.bw { grid-template-columns: 30px 1fr 64px 34px 24px; }
+.ex-block .set-row:not(:has(.prev)) { grid-template-columns: 30px 1fr 1fr 34px 24px; }
+.ex-block .set-row.bw:not(:has(.prev)) { grid-template-columns: 30px 1fr 34px 24px; }
+.set-row.head { font-size: 11px; color: var(--muted); letter-spacing: .04em; margin-top: 12px; }
+.set-row.done { background: rgba(47,140,255,.12); }
+.set-n { font-weight: 700; text-align: center; }
+.prev { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.num { text-align: center; padding: 7px 4px !important; }
+.num::placeholder { color: #5d6672; }
+.set-tick { height: 32px; border: 0; border-radius: 8px; background: var(--card-2); color: var(--muted); cursor: pointer; font-weight: 700; }
+.set-row.done .set-tick { background: var(--blue); color: #fff; }
+.set-del { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; }
+.add-set { width: 100%; margin-top: 10px; }
