@@ -33,3 +33,16 @@ export function toast(msg) {
 export const fmtKg = (v) => (v === '' || v == null ? '–' : `${+v}`);
 export const setLabel = (s, type = 'weight') =>
   type === 'reps' ? `${s.reps} reps` : `${fmtKg(s.kg)} kg × ${s.reps}`;
+
+// Bottom sheet. Returns a close() function. onClose runs once when it closes.
+export function openSheet(title, content, { onClose } = {}) {
+  const root = document.getElementById('sheet-root');
+  const close = () => { wrap.remove(); onClose?.(); };
+  const wrap = h('div', { class: 'sheet-wrap', onclick: (e) => e.target === wrap && close() },
+    h('div', { class: 'sheet' },
+      h('div', { class: 'row sheet-head' }, h('b', { class: 'grow' }, title),
+        h('button', { class: 'btn sm', onclick: close }, 'Close')),
+      h('div', { class: 'sheet-body' }, content)));
+  root.append(wrap);
+  return close;
+}
