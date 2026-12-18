@@ -39,7 +39,7 @@ export function calendarView(store) {
       stats,
       h('a', { class: 'btn primary block', href: `#/day/${today}` }, trained.has(today) ? 'Open today’s workout' : '+ Log today’s workout'),
       h('div', { class: 'section-title' }, 'Recent'),
-      recent.length ? recent.map((w) => workoutCard(store, w)) : h('div', { class: 'empty' }, 'No workouts yet. Tap a day to log one.'),
+      ...(recent.length ? recent.map((w) => workoutCard(store, w)) : [h('div', { class: 'empty' }, 'No workouts yet. Tap a day to log one.')]),
     );
   };
   const step = (n) => {
