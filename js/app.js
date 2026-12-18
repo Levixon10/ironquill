@@ -1,6 +1,7 @@
 import { createStore } from './store.js';
 import { calendarView } from './views/calendar.js';
 import { dayView } from './views/day.js';
+import { routinesView, routineEditView } from './views/routines.js';
 
 const store = createStore();
 const view = document.getElementById('view');
@@ -8,6 +9,8 @@ const view = document.getElementById('view');
 const routes = [
   [/^#?\/?$/, 'calendar', () => calendarView(store)],
   [/^#\/day\/(\d{4}-\d\d-\d\d)$/, 'calendar', (k) => dayView(store, k)],
+  [/^#\/routines$/, 'routines', () => routinesView(store)],
+  [/^#\/routine\/([\w-]+)$/, 'routines', (id) => routineEditView(store, id)],
 ];
 
 function route() {
