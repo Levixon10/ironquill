@@ -60,3 +60,13 @@ test('export/import round trip', () => {
   assert.deepEqual(b.trainedDays(), ['2026-12-01']);
   assert.throws(() => b.importJSON('{"a":1}'));
 });
+
+test('exerciseHistory lists sessions newest first', async () => {
+  const { exerciseHistory } = await import('../js/store.js');
+  const a = createStore(mem());
+  a.setDay('2026-12-01', { exercises: [{ exId: 'e', sets: [{ kg: 50, reps: 8 }] }] });
+  a.setDay('2026-12-04', { exercises: [{ exId: 'e', sets: [{ kg: 55, reps: 6 }, { kg: 55, reps: '' }] }] });
+  const hst = exerciseHistory(a, 'e');
+  assert.deepEqual(hst.map((x) => x.date), ['2026-12-04', '2026-12-01']);
+  assert.equal(hst[0].sets.length, 1);
+});

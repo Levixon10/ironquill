@@ -87,3 +87,12 @@ export function fromTemplate(template) {
     })),
   };
 }
+
+// Every logged session of one exercise, newest first: [{ date, sets }].
+export function exerciseHistory(store, exId) {
+  return store.trainedDays().reverse().flatMap((date) => {
+    const ex = store.day(date).exercises.find((e) => e.exId === exId);
+    const sets = ex?.sets.filter((s) => Number(s.reps) > 0) || [];
+    return sets.length ? [{ date, sets }] : [];
+  });
+}
