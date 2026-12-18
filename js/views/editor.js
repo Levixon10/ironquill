@@ -62,7 +62,7 @@ export function exerciseEditor(store, doc, { onChange, previous = null }) {
         h('button', { class: 'mini', 'aria-label': 'Move down', onclick: () => move(1) }, '↓'),
         h('button', { class: 'mini danger', 'aria-label': 'Remove exercise', onclick: () => { doc.exercises.splice(i, 1); changed(true); } }, '✕')),
       h('div', { class: 'set-row head' + (isW ? '' : ' bw') },
-        h('span', {}, 'SET'), previous && h('span', {}, 'PREVIOUS'), isW && h('span', {}, 'KG'), h('span', {}, 'REPS'), h('span'), h('span')),
+        h('span', {}, 'SET'), previous && h('span', { class: 'prev' }, 'PREVIOUS'), isW && h('span', {}, 'KG'), h('span', {}, 'REPS'), h('span'), h('span')),
       rows,
       h('button', { class: 'btn sm add-set', onclick: () => {
         const last = ex.sets[ex.sets.length - 1];

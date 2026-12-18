@@ -128,3 +128,5 @@ input:focus, select:focus { border-color: var(--blue); }
 .tpl .muted { margin-top: 4px; }
 .pad { padding: 4px 4px 8px; }
 .tpl-sum { margin: 6px 0 12px; }
+.set-row.head span { text-align: center; color: var(--muted); font-size: 11px; }
+.set-row.head .prev { text-align: left; }
