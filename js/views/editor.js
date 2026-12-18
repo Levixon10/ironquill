@@ -36,7 +36,7 @@ export function exerciseEditor(store, doc, { onChange, previous = null }) {
         oninput: (e) => { s.kg = e.target.value; changed(); } });
       const reps = h('input', { class: 'num', type: 'number', inputMode: 'numeric', min: 0,
         value: s.reps ?? '', placeholder: s.hint !== '' && s.hint != null ? s.hint : (p ? p.reps : 'reps'), 'aria-label': `Set ${si + 1} reps`,
-        oninput: (e) => { s.reps = e.target.value; row.classList.toggle('done', Number(s.reps) > 0); changed(); } });
+        oninput: (e) => { s.reps = e.target.value; previous && row.classList.toggle('done', Number(s.reps) > 0); changed(); } });
       // Tick fills the row from its hints (same as last time) or clears the reps.
       const tick = h('button', { class: 'set-tick', 'aria-label': 'Same as last time', onclick: () => {
         if (Number(s.reps) > 0) { s.reps = ''; }
@@ -46,10 +46,10 @@ export function exerciseEditor(store, doc, { onChange, previous = null }) {
         }
         changed(true);
       } }, '✓');
-      const row = h('div', { class: 'set-row' + (isW ? '' : ' bw') + (Number(s.reps) > 0 ? ' done' : '') },
+      const row = h('div', { class: 'set-row' + (isW ? '' : ' bw') + (previous ? '' : ' plan') + (Number(s.reps) > 0 ? ' done' : '') },
         h('span', { class: 'set-n' }, si + 1),
         previous && h('span', { class: 'prev' }, p ? (isW ? `${fmtKg(p.kg)} × ${p.reps}` : `${p.reps}`) : '–'),
-        kg, reps, tick,
+        kg, reps, previous ? tick : h('span'),
         h('button', { class: 'set-del', 'aria-label': 'Delete set', onclick: () => { ex.sets.splice(si, 1); changed(true); } }, '×'));
       return row;
     });

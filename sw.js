@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE when shipping changes.
-const CACHE = 'ironquill-v1';
+const CACHE = 'ironquill-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/store.js', 'js/dates.js', 'js/exercises.js',

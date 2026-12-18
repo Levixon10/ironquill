@@ -130,3 +130,4 @@ input:focus, select:focus { border-color: var(--blue); }
 .tpl-sum { margin: 6px 0 12px; }
 .set-row.head span { text-align: center; color: var(--muted); font-size: 11px; }
 .set-row.head .prev { text-align: left; }
+.set-row.plan.done { background: none; }
