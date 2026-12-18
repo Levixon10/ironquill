@@ -2,6 +2,7 @@ import { createStore } from './store.js';
 import { calendarView } from './views/calendar.js';
 import { dayView } from './views/day.js';
 import { exercisesView, exerciseDetailView } from './views/exercises.js';
+import { moreView } from './views/more.js';
 import { routinesView, routineEditView } from './views/routines.js';
 
 const store = createStore();
@@ -14,6 +15,7 @@ const routes = [
   [/^#\/routine\/([\w-]+)$/, 'routines', (id) => routineEditView(store, id)],
   [/^#\/exercises$/, 'exercises', () => exercisesView(store)],
   [/^#\/exercise\/([\w-]+)$/, 'exercises', (id) => exerciseDetailView(store, id)],
+  [/^#\/more$/, 'more', () => moreView(store)],
 ];
 
 function route() {
