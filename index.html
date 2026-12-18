@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1013">
+  <title>ironquill</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="back" hidden aria-label="Back">‹</button>
+    <h1 id="title">ironquill</h1>
+    <div id="top-action"></div>
+  </header>
+  <main id="view"></main>
+  <nav class="tabs">
+    <a href="#/" data-tab="calendar"><span class="ti">▦</span>Calendar</a>
+    <a href="#/routines" data-tab="routines"><span class="ti">☰</span>Routines</a>
+    <a href="#/exercises" data-tab="exercises"><span class="ti">◉</span>Exercises</a>
+    <a href="#/more" data-tab="more"><span class="ti">⋯</span>More</a>
+  </nav>
+  <div id="sheet-root"></div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
