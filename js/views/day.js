@@ -12,10 +12,16 @@ export function dayView(store, key) {
 
   const render = () => {
     if (!doc.exercises.length) return root.replaceChildren(starter());
-    const sets = doc.exercises.reduce((a, e) => a + e.sets.filter((s) => Number(s.reps) > 0).length, 0);
+    const sub = h('div', { class: 'muted small day-sub' });
+    const count = () => {
+      const sets = doc.exercises.reduce((a, e) => a + e.sets.filter((s) => Number(s.reps) > 0).length, 0);
+      sub.textContent = `${prettyDate(key)} · ${doc.exercises.length} exercises · ${sets} sets done`;
+    };
+    count();
     root.replaceChildren(
-      h('div', { class: 'muted small day-sub' }, `${prettyDate(key)} · ${doc.exercises.length} exercises · ${sets} sets done`),
-      exerciseEditor(store, doc, { onChange: save, previous: (exId) => store.previousSets(exId, key) }),
+      sub,
+      exerciseEditor(store, doc, { onChange: () => { save(); count(); if (!doc.exercises.length) render(); },
+        previous: (exId) => store.previousSets(exId, key) }),
       h('div', { class: 'row day-actions' },
         h('button', { class: 'btn grow', onclick: saveAsRoutine }, 'Save as routine'),
         h('button', { class: 'btn danger', onclick: clear }, 'Clear day')));
